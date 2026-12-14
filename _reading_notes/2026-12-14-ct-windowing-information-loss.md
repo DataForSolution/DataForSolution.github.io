@@ -25,7 +25,7 @@ Consider an idealized linear mapping to an eight-bit grayscale image. Let L deno
 
 `gray = round(255 * clip((HU - (L - W/2)) / W, 0, 1))`
 
-Here, clip restricts the intermediate value to the interval from zero to one. This teaching formula is not a complete DICOM display implementation. Actual systems may use other mapping conventions, lookup tables, or presentation settings.
+Here, clip restricts the intermediate value to the interval from zero to one. For the exercise, round to the nearest integer, breaking exact half-way ties upward. This teaching formula is not a complete DICOM display implementation. Actual systems may use other mapping conventions, lookup tables, or presentation settings.
 
 ## A practical exercise: different values, identical pixels
 
@@ -37,7 +37,7 @@ Create a spreadsheet with the following invented intensity values. Apply the for
 | -100 | 0 | 102 |
 | 0 | 128 | 128 |
 | 80 | 230 | 148 |
-| 200 | 255 | 178 |
+| 200 | 255 | 179 |
 | 400 | 255 | 230 |
 
 For the narrow window, the values 200 and 400 both become 255. No inverse calculation using that single exported pixel can determine which original value produced it. The wider window preserves their distinction but allocates fewer gray levels per HU, so nearby values may become indistinguishable after rounding.
