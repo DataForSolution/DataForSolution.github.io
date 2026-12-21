@@ -25,7 +25,7 @@ Consider a reconstruction that retains the central part of k-space but replaces 
 
 The exact appearance depends on the sampling pattern and reconstruction method. Abrupt truncation may also produce oscillations near boundaries, rather than only smooth blur. This is different from periodically skipping frequency samples across the original extent, which can create aliasing in a conventional reconstruction.
 
-## Practical exercise: eight pixels, different information
+## A practical exercise: eight pixels, different information
 
 Use Python, a spreadsheet, or a calculator to construct a synthetic one-dimensional signal. For integer positions n from 0 through 7, define:
 
